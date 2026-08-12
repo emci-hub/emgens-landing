@@ -1,10 +1,38 @@
 const list = document.getElementById("projects");
+const CHECK_TIMEOUT_MS = 4000;
 
 function hostnameLabel(url) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
     return url;
+  }
+}
+
+function setBadge(badge, state) {
+  const labels = { checking: "Checking…", live: "Live", down: "Down" };
+  badge.dataset.state = state;
+  badge.className = `status-badge status-${state}`;
+  badge.querySelector(".status-label").textContent = labels[state];
+}
+
+// no-cors can only tell "the domain responded to something" from "nothing
+// responded at all" — it can't verify the response is actually a healthy
+// page vs. an error page. That's an accepted limitation, not a bug to fix.
+async function checkReachable(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
+  try {
+    await fetch(url, {
+      mode: "no-cors",
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    return "live";
+  } catch {
+    return "down";
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -36,13 +64,23 @@ function renderProjects(projects) {
     description.className = "card-description";
     description.textContent = project.description;
 
-    const note = document.createElement("p");
-    note.className = "external-note";
-    note.textContent = "Opens externally";
+    const badge = document.createElement("p");
+    badge.className = "status-badge status-checking";
+    badge.dataset.state = "checking";
+    badge.title = "Opens externally";
+    const dot = document.createElement("span");
+    dot.className = "status-dot";
+    dot.setAttribute("aria-hidden", "true");
+    const label = document.createElement("span");
+    label.className = "status-label";
+    label.textContent = "Checking…";
+    badge.append(dot, label);
 
-    link.append(top, description, note);
+    link.append(top, description, badge);
     item.append(link);
     list.append(item);
+
+    checkReachable(project.url).then((state) => setBadge(badge, state));
   }
 }
 

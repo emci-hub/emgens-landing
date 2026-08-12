@@ -156,10 +156,56 @@ h1 {
   color: var(--muted);
 }
 
-.external-note {
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0.5rem 0 0;
   font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: color-mix(in srgb, var(--muted) 80%, transparent);
+}
+
+.status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.status-checking .status-dot {
+  background: var(--muted);
+  animation: status-pulse 1.1s ease-in-out infinite;
+}
+
+.status-live {
+  color: #5dffb0;
+}
+
+.status-live .status-dot {
+  background: #3dff9a;
+  box-shadow: 0 0 8px rgba(61, 255, 154, 0.55);
+}
+
+.status-down {
+  color: color-mix(in srgb, var(--muted) 70%, #ff5c7a);
+}
+
+.status-down .status-dot {
+  background: #ff5c7a;
+  box-shadow: 0 0 8px rgba(255, 92, 122, 0.35);
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .error {
