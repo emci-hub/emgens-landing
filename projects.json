@@ -1,0 +1,17 @@
+[
+  {
+    "name": "TwinArchitect",
+    "url": "https://twin.emgens.com",
+    "description": "Answer a short quiz and talk to a twin built from your answers — a sketch of how you come across, not a real person."
+  },
+  {
+    "name": "Restaurant Game",
+    "url": "https://restaurant.emgens.com",
+    "description": "Quick games between restaurant tables — win bragging rights or send something tasty from the menu. Mix'em and Game Centre live here."
+  },
+  {
+    "name": "Stock Board",
+    "url": "https://stocks.emgens.com",
+    "description": "A live market board experience — opens on its own domain."
+  }
+]
