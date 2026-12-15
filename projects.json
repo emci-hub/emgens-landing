@@ -10,8 +10,13 @@
     "description": "Quick games between restaurant tables — win bragging rights or send something tasty from the menu. Mix'em and Game Centre live here."
   },
   {
-    "name": "Stock Board",
+    "name": "Ledger",
     "url": "https://stocks.emgens.com",
-    "description": "A live market board experience — opens on its own domain."
+    "description": "Family stock board — daily picks, ticker lookups and a running track record. Also home to Crowd Signal, a paper-only options desk. Sign-in needed."
+  },
+  {
+    "name": "Fantasy NBA War Room",
+    "url": "https://warroom.emgens.com",
+    "description": "Research room for two Yahoo fantasy basketball leagues — matchups, waivers, trades and nightly projections. Sign-in needed."
   }
 ]
